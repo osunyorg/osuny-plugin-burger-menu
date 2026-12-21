@@ -6,7 +6,7 @@
       <ul>
         {{ range $menu.items }}
           <li>
-            <a role="button" href="#" aria-controls="submenu-{{ .slug }}">
+            <a role="button" href="#" aria-expanded="false" aria-controls="submenu-{{ .slug }}">
               {{- .title -}}
             </a>
           </li>
