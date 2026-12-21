@@ -1,0 +1,44 @@
+.burger-menu__button
+    @include extendable($with-icon: false)
+    display: flex !important
+    align-items: center
+    white-space: nowrap
+
+#burger-menu
+    position: fixed
+    top: var(--header-height)
+    left: 0
+    right: 0
+    bottom: 0
+    background: var(--color-text)
+    &.burger-menu
+        > .container
+            display: flex
+            gap: var(--grid-gutter)
+        &__main
+            width: columns(4)
+            color: var(--color-background)
+            padding: var(--grid-gutter)
+            > ul
+                > li
+                    > a
+                        font-size: pxToRem(55)
+                        line-height: pxToRem(56)
+                        letter-spacing: $body-letter-spacing
+                        &:not([aria-expanded="true"])
+                            opacity: 0.55
+                        &[aria-expanded="true"]
+                            opacity: 1
+        &__submenus
+            background: var(--color-background)
+            position: absolute
+            top: 0
+            right: 0
+            bottom: 0
+            width: columns(8)
+            padding: var(--grid-gutter)
+            z-index: 2
+        &__submenu
+            display: none
+            &.is-opened
+                display: block

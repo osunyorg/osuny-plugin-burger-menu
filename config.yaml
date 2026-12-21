@@ -1,0 +1,4 @@
+_merge: deep
+params:
+  osuny_plugin_burger_menu:
+    id: burger

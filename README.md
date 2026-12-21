@@ -13,13 +13,10 @@ git submodule add git@github.com:osunyorg/osuny-plugin-burger-menu.git
 
 Dans `config/_default/config.yaml` :
 ```yaml
-theme: 
-  - osuny
+theme:
   - osuny-plugin-burger-menu
+  - osuny
 ```
-
-L'ordre compte : le plugin doit être déclaré après `osuny` pour pouvoir surcharger ou compléter le thème.
-
 
 ### Appeler le fichier
 
