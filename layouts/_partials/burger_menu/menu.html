@@ -1,36 +1,17 @@
 {{ $menu := partial "GetMenu" site.Params.osuny_plugin_burger_menu.id }}
 
-<div class="burger-menu extendable" id="burger-menu">
-  <div class="container">
-    <div class="burger-menu__main">
-      <ul>
-        {{ range $menu.items }}
-          <li>
-            <a role="button" href="#" aria-expanded="false" aria-controls="submenu-{{ .slug }}">
-              {{- .title -}}
-            </a>
-          </li>
-        {{ end }}
-      </ul>
-    </div>
+{{ with $menu }}
+  <div class="burger-menu extendable" id="burger-menu">
+    <div class="container">
+      {{ partial "burger_menu/menu/main.html" (dict
+        "menu" $menu
+        "context" .
+      ) }}
 
-    <div class="burger-menu__submenus">
-      {{ range $menu.items }}
-        {{ if .children }}
-          <div class="burger-menu__submenu extendable" id="submenu-{{ .slug }}">
-            <ul>
-              {{ range .children }}
-                <li>
-                  <a href="{{ .target }}">
-                    {{- .title -}}
-                  </a>
-                </li>
-              {{ end }}
-            </ul>
-          </div>
-        {{ end }}
-      {{ end }}
+      {{ partial "burger_menu/menu/submenus.html" (dict
+        "menu" $menu
+        "context" .
+      ) }}
     </div>
   </div>
-
-</div>
+{{ end }}

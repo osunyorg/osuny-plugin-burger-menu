@@ -1,0 +1,11 @@
+<div class="burger-menu__main">
+  <ul>
+    {{ range .menu.items }}
+      <li>
+        <a role="button" href="#" aria-expanded="false" aria-controls="submenu-{{ .slug }}">
+          {{- .title -}}
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</div>
