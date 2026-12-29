@@ -21,13 +21,13 @@
         display: flex
     > .container
         display: flex
-        gap: var(--grid-gutter)
         position: relative
     .burger-menu
         &__main
-            width: columns(4)
+            width: columns(5)
             padding-top: var(--grid-gutter)
             padding-bottom: var(--grid-gutter)
+            padding-right: var(--grid-gutter)
             ul > li > a
                 @include h2
                 display: inline-block
@@ -35,7 +35,7 @@
                 padding-bottom: $spacing-2
         &__submenus
             background: var(--burger-menu-submenu-background)
-            width: columns(8)
+            width: offset(7)
             padding: var(--grid-gutter)
             z-index: 2
         &__submenu
